@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082519-5600-McCormackZelinskyQuestion41StronglyPseudoperfectSquares",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ that are both perfect squares and strongly pseudoperfect?\n\nWrite $D(n)$ for the set of positive divisors of $n$. A positive integer $n$ is pseudoperfect if some subset $S_0$ of its positive proper divisors satisfies $\\sum_{d\\in S_0} d=n$. It is strongly pseudoperfect if it is pseudoperfect and there is a set $S_1\\subseteq D(n)$ with $\\sum_{d\\in S_1} d=2n$ such that $d\\in S_1\\iff n/d\\in S_1$ for every $d\\in D(n)$.",
+          "title": "Infinitely many strongly pseudoperfect squares (McCormack–Zelinsky, Question 41)",
+          "value": "The question asks whether complementary divisor pairs can realize an exact divisor sum for infinitely many distinct squares. The endpoint pair in a single suitable representation gives a way to construct a whole family of such squares."
+        },
+        "zh": {
+          "statement": "是否有无穷多个正整数 $n$ 既是完全平方数，又是强伪完全数？\n\n记 $D(n)$ 为 $n$ 的所有正因数构成的集合。若 $n$ 的正真因数有一个子集 $S_0$ 满足 $\\sum_{d\\in S_0} d=n$，则称正整数 $n$ 为伪完全数。若 $n$ 是伪完全数，并且存在 $S_1\\subseteq D(n)$，满足 $\\sum_{d\\in S_1} d=2n$，且对每个 $d\\in D(n)$ 都有 $d\\in S_1\\iff n/d\\in S_1$，则称 $n$ 为强伪完全数。",
+          "title": "是否有无穷多个强伪完全平方数（McCormack 与 Zelinsky 第 41 题）",
+          "value": "本题考察无穷多个不同的平方数能否各自用互补因数对实现所需的精确因数和。一个含端点对的适当表示即可用来构造一整族这样的平方数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, p. 18, Question 41 and the paragraph after Question 42 citing [26]. Definitions in §2, p. 5 and §4, pp. 15 and 18. The same question appears in v1–v3 as Question 42.",
+        "path": "README.md",
+        "prior_credit": "McCormack and Zelinsky posed the question and report an affirmative answer during revision, citing [26]. Audrey Wang and Joshua Zelinsky, Strongly Pseudoperfect Numbers, arXiv:2609.36068v3, Theorem 5 and its proof in §2, show that a strongly pseudoperfect representation containing (1,n) yields such a representation for every positive power of n. Applying this to the perfect number 6 and taking even exponents gives infinitely many distinct squares. The constructed representations contain the number itself, so removing it also gives the positive proper-divisor witness required by the original question.",
+        "revision": "a8ce8f2db89748ec51d12723c8bb5c5362d42728",
+        "sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d"
+      },
+      "state": "preparing",
+      "target_digest": "85f0069ec971299bb8d0f95c627b7fed5ae0b41d1b97c27589746b7fcc35963a"
+    }
+  }
 }
