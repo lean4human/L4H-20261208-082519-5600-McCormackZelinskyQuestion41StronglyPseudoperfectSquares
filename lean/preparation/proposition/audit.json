@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Although zero is a natural square, 0 < n excludes it. The square 1 lacks a divisor witness. A square root is a single divisor, fixed by d ↦ n/d.",
+      "clause": "square-infinitude",
+      "conclusion": "The set is infinite, which gives the positive proposition asked in Question 41 and leaves its negation available for disproof.",
+      "definitions": "IsSquare n over ℕ is equivalent to n=m² for a natural m. Positivity of n forces positivity of m.",
+      "dependencies": "Mathlib IsSquare, Set.Infinite and the frozen q41StronglyPseudoperfect definition.",
+      "hypotheses": "Require both squareness and strong pseudoperfection at each counted n, with no parity, Euler-form or near-perfect restriction.",
+      "nonvacuity": "For example, 36 has the proper-divisor set {1,2,3,12,18} of sum 36 and the complementary set obtained by adding 36. The family 6^(2k) for k ≥ 1 is strictly increasing.",
+      "quantifiers": "Infinitude concerns the set of values n in ℕ for which both conjuncts hold. IsSquare is existential in its root. The witnesses do not count as additional values.",
+      "scope_and_credit": "Question 41 of McCormack–Zelinsky v4 reproduces Question 42 of v1–v3. Wang and Zelinsky later answered it affirmatively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set has sum zero, n itself is forbidden in S₀, and n=1 has no positive proper divisors.",
+      "clause": "proper-divisor-sum",
+      "conclusion": "This is pseudoperfection as used in McCormack and Zelinsky §2 and required again in their §4 strong definition.",
+      "definitions": "Nat.properDivisors lists positive divisors strictly less than n. A Finset counts each selected divisor once.",
+      "dependencies": "Mathlib Nat.properDivisors and Finset.sum. No property of an endpoint-free S₁ is needed to infer S₀.",
+      "hypotheses": "The enclosing predicate requires 0 < n, S₀ ⊆ n.properDivisors and a natural sum equal to n.",
+      "nonvacuity": "The source example n=6 uses {1,2,3}. For n=36 the set {1,2,3,12,18} also realizes this clause.",
+      "quantifiers": "For each qualifying positive natural n there must exist a finite set S₀. Its existence is checked separately from S₁.",
+      "scope_and_credit": "The independent pseudoperfect requirement is explicit in the question's source definition. Wang–Zelinsky's later strong definition uses the S₁ condition alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The involution exchanges 1 and n, allowing both or neither. At d²=n it fixes d and adds no restriction. Positivity excludes division by zero.",
+      "clause": "strong-divisor-sum",
+      "conclusion": "Together with S₀ this reproduces strong pseudoperfection as defined in §4. A witness containing n is eligible and so is one omitting n.",
+      "definitions": "For n positive, n.divisors is the set of positive divisors and natural division by each such d yields its exact positive complementary divisor.",
+      "dependencies": "Mathlib Nat.divisors, Nat division and Finset.sum. Divisibility makes n/d exact and the complement operation involutive.",
+      "hypotheses": "S₁ is a subset of all divisors, each counted once. The sum is exactly 2n and membership is invariant under the complement involution.",
+      "nonvacuity": "For n=36, S₁={1,2,3,12,18,36} sums to 72, with pairs (1,36), (2,18), (3,12). The complementary representation obtained from the powers of 6 has the same endpoint behavior at every exponent.",
+      "quantifiers": "For each qualifying n there exists S₁. The membership equivalence is universal for d ranging over D(n).",
+      "scope_and_credit": "McCormack–Zelinsky §2 and §4 supply the definition. Their separate Q39 asks whether a witness containing n can always be found. Their Q42 adds near-perfectness to a different existential statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d33c72d4e441ebc1dd7ac07917da475a04a50790309519c1b7676d10045e865e",
+  "repository": "lean4human/L4H-20261208-082519-5600-McCormackZelinskyQuestion41StronglyPseudoperfectSquares",
+  "reviewer_operation": "site-review-XZY2RHKwx9o-IZnqyWJI9TmFMv_HZP4MzO3nPYUj10k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 41 asks “Are there infinitely many strongly pseudoperfect perfect squares?” The wording is identical in v1–v3 Question 42. In §2, p. 5, S₀ is a subset of positive proper divisors of sum n and S₁ is a subset of positive divisors of sum 2n. When deriving S₁ by adding n, the expression in §2 uses S₁ where it means S₀. In §4, p. 15, strong pseudoperfection keeps the pseudoperfect condition and requires an S₁ invariant under complementary division. Numbers are positive natural squares. S₀ and S₁ have their distinct divisor domains and prescribed sums. Complementary membership is tested only on divisors of n, and divisibility makes natural division exact. The frozen target asserts infinitude of the set of n satisfying both squarehood and the two divisor-witness conditions. Given an original strong square, finite divisor subsets yield the two Finsets in the target and its positive square root is a natural root. Conversely, the Finsets give genuine divisor subsets with the stated sums and symmetry. IsSquare together with 0 < n makes the root positive. Thus the counted sets of positive integers coincide. The original question asks about all positive squares. The endpoint condition belongs to the extreme variant and appears only in the later construction used to prove Q41. The v4 note after Q42 credits the affirmative answer to [26], corresponding to Audrey Wang and Joshua Zelinsky, arXiv:2609.36068v3, Theorem 5 and its proof. The construction includes n and therefore also supplies the stricter McCormack–Zelinsky S₀ witness by removing n.",
+  "source_digest": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d",
+  "target_id": "proposition"
+}

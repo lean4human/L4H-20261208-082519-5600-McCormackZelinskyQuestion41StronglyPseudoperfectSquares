@@ -24,6 +24,30 @@
           "value": "本题考察无穷多个不同的平方数能否各自用互补因数对实现所需的精确因数和。一个含端点对的适当表示即可用来构造一整族这样的平方数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded and one satisfies neither divisor sum. The square root may be selected and is counted once. The complementary witness may include or omit the endpoint pair.",
+        "correspondence": {
+          "conclusion": "The frozen target asserts infinitude of the set of n satisfying both squarehood and the two divisor-witness conditions.",
+          "correspondence": "Given an original strong square, finite divisor subsets yield the two Finsets in the target and its positive square root is a natural root. Conversely, the Finsets give genuine divisor subsets with the stated sums and symmetry. IsSquare together with 0 < n makes the root positive. Thus the counted sets of positive integers coincide.",
+          "definitions": "In §2, p. 5, S₀ is a subset of positive proper divisors of sum n and S₁ is a subset of positive divisors of sum 2n. When deriving S₁ by adding n, the expression in §2 uses S₁ where it means S₀. In §4, p. 15, strong pseudoperfection keeps the pseudoperfect condition and requires an S₁ invariant under complementary division.",
+          "hypotheses": "Numbers are positive natural squares. S₀ and S₁ have their distinct divisor domains and prescribed sums. Complementary membership is tested only on divisors of n, and divisibility makes natural division exact.",
+          "reviewer": "site-review-XZY2RHKwx9o-IZnqyWJI9TmFMv_HZP4MzO3nPYUj10k",
+          "scope": "The original question asks about all positive squares. The endpoint condition belongs to the extreme variant and appears only in the later construction used to prove Q41. The v4 note after Q42 credits the affirmative answer to [26], corresponding to Audrey Wang and Joshua Zelinsky, arXiv:2609.36068v3, Theorem 5 and its proof. The construction includes n and therefore also supplies the stricter McCormack–Zelinsky S₀ witness by removing n.",
+          "source_statement": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 41 asks “Are there infinitely many strongly pseudoperfect perfect squares?” The wording is identical in v1–v3 Question 42."
+        },
+        "dependencies": "The frozen target imports only Mathlib, including the natural divisor, Finset, square and infinitude predicates. No TrureTuring theorem or stronger later definition enters the target.",
+        "domains": "The domain is positive integers represented by ℕ with 0 < n. The root is likewise positive. Finsets of naturals represent the subsets of the finite divisor sets.",
+        "evidence": {
+          "audit_sha256": "0cb7d2dc008bfec140b0d0797a761958e5300d65853e1c9dc8d2a4b30dbfc2f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d33c72d4e441ebc1dd7ac07917da475a04a50790309519c1b7676d10045e865e"
+        },
+        "nonvacuity": "The square 36 has the proper-divisor witness {1,2,3,12,18} and the complementary witness {1,2,3,12,18,36}. Taking each even positive exponent of 6 yields the same pattern at infinitely many distinct values.",
+        "preparer": "site-publication-a8ce8f2db89748ec51d12723c8bb5c5362d42728",
+        "reviewer": "site-review-XZY2RHKwx9o-IZnqyWJI9TmFMv_HZP4MzO3nPYUj10k",
+        "source_sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d",
+        "target_digest": "85f0069ec971299bb8d0f95c627b7fed5ae0b41d1b97c27589746b7fcc35963a"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "a8ce8f2db89748ec51d12723c8bb5c5362d42728",
         "sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85f0069ec971299bb8d0f95c627b7fed5ae0b41d1b97c27589746b7fcc35963a"
     }
   }
