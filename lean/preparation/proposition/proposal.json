@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ that are both perfect squares and strongly pseudoperfect?",
+      "id": "square-infinitude",
+      "lean_fragment": "{n : ℕ | IsSquare n ∧ q41StronglyPseudoperfect n}.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is pseudoperfect if some subset $S_0$ of its positive proper divisors satisfies $\\sum_{d\\in S_0} d=n$.",
+      "id": "proper-divisor-sum",
+      "lean_fragment": "(∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a set $S_1\\subseteq D(n)$ with $\\sum_{d\\in S_1} d=2n$ such that $d\\in S_1\\iff n/d\\in S_1$ for every $d\\in D(n)$.",
+      "id": "strong-divisor-sum",
+      "lean_fragment": "∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧\n      ∑ d ∈ S₁, d = 2 * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8ce8f2db89748ec51d12723c8bb5c5362d42728",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target retains ordinary pseudoperfection and the complementary divisor sum as separate conditions. The later endpoint-containing power construction applied to 6 gives the infinite family 6^(2k), k ≥ 1.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed the question in December 2023 as v1 Question 42 and retained it as v4 Question 41. The v4 revision note cites Audrey Wang and Joshua Zelinsky for the affirmative answer. Their Theorem 5 gives the construction used here.",
+      "motivation": "The square root is its own complementary divisor, while all other positive divisors form distinct pairs. Question 41 asks whether the required divisor sums and symmetry occur at infinitely many squares.",
+      "statement": "Are there infinitely many positive integers $n$ that are both perfect squares and strongly pseudoperfect?\n\nWrite $D(n)$ for the set of positive divisors of $n$. A positive integer $n$ is pseudoperfect if some subset $S_0$ of its positive proper divisors satisfies $\\sum_{d\\in S_0} d=n$. It is strongly pseudoperfect if it is pseudoperfect and there is a set $S_1\\subseteq D(n)$ with $\\sum_{d\\in S_1} d=2n$ such that $d\\in S_1\\iff n/d\\in S_1$ for every $d\\in D(n)$.",
+      "title": "Infinitely many strongly pseudoperfect squares (McCormack–Zelinsky, Question 41)"
+    },
+    "zh": {
+      "contribution": "Lean 题面分别要求伪完全见证和互补因数和见证。将后续论文中保留端点的幂构造用于 6，取正偶次幂得到无穷多个不同的平方数。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年 12 月在初版第 42 题提出该问题，第 4 版改列第 41 题。该版按语所引的肯定解答归功于 Audrey Wang 与 Joshua Zelinsky，所用构造见他们的定理 5。",
+      "motivation": "平方根与自身互补，其余正因数两两配对。第 41 题询问指定的因数和与互补条件能否在无穷多个平方数上同时成立。",
+      "statement": "是否有无穷多个正整数 $n$ 既是完全平方数，又是强伪完全数？\n\n记 $D(n)$ 为 $n$ 的所有正因数构成的集合。若 $n$ 的正真因数有一个子集 $S_0$ 满足 $\\sum_{d\\in S_0} d=n$，则称正整数 $n$ 为伪完全数。若 $n$ 是伪完全数，并且存在 $S_1\\subseteq D(n)$，满足 $\\sum_{d\\in S_1} d=2n$，且对每个 $d\\in D(n)$ 都有 $d\\in S_1\\iff n/d\\in S_1$，则称 $n$ 为强伪完全数。",
+      "title": "是否有无穷多个强伪完全平方数（McCormack 与 Zelinsky 第 41 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082519-5600-McCormackZelinskyQuestion41StronglyPseudoperfectSquares",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded and one satisfies neither divisor sum. The square root may be selected and is counted once. The complementary witness may include or omit the endpoint pair.",
+    "correspondence": {
+      "conclusion": "The frozen target asserts infinitude of the set of n satisfying both squarehood and the two divisor-witness conditions.",
+      "correspondence": "Given an original strong square, finite divisor subsets yield the two Finsets in the target and its positive square root is a natural root. Conversely, the Finsets give genuine divisor subsets with the stated sums and symmetry. IsSquare together with 0 < n makes the root positive. Thus the counted sets of positive integers coincide.",
+      "definitions": "In §2, p. 5, S₀ is a subset of positive proper divisors of sum n and S₁ is a subset of positive divisors of sum 2n. When deriving S₁ by adding n, the expression in §2 uses S₁ where it means S₀. In §4, p. 15, strong pseudoperfection keeps the pseudoperfect condition and requires an S₁ invariant under complementary division.",
+      "hypotheses": "Numbers are positive natural squares. S₀ and S₁ have their distinct divisor domains and prescribed sums. Complementary membership is tested only on divisors of n, and divisibility makes natural division exact.",
+      "reviewer": "site-review-XZY2RHKwx9o-IZnqyWJI9TmFMv_HZP4MzO3nPYUj10k",
+      "scope": "The original question asks about all positive squares. The endpoint condition belongs to the extreme variant and appears only in the later construction used to prove Q41. The v4 note after Q42 credits the affirmative answer to [26], corresponding to Audrey Wang and Joshua Zelinsky, arXiv:2609.36068v3, Theorem 5 and its proof. The construction includes n and therefore also supplies the stricter McCormack–Zelinsky S₀ witness by removing n.",
+      "source_statement": "Tim McCormack and Joshua Zelinsky, arXiv:2312.11661v4, §4, p. 18, Question 41 asks “Are there infinitely many strongly pseudoperfect perfect squares?” The wording is identical in v1–v3 Question 42."
+    },
+    "dependencies": "The frozen target imports only Mathlib, including the natural divisor, Finset, square and infinitude predicates. No TrureTuring theorem or stronger later definition enters the target.",
+    "domains": "The domain is positive integers represented by ℕ with 0 < n. The root is likewise positive. Finsets of naturals represent the subsets of the finite divisor sets.",
+    "nonvacuity": "The square 36 has the proper-divisor witness {1,2,3,12,18} and the complementary witness {1,2,3,12,18,36}. Taking each even positive exponent of 6 yields the same pattern at infinitely many distinct values.",
+    "preparer": "site-publication-a8ce8f2db89748ec51d12723c8bb5c5362d42728",
+    "reviewer": "site-review-XZY2RHKwx9o-IZnqyWJI9TmFMv_HZP4MzO3nPYUj10k",
+    "source_sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d",
+    "target_digest": "85f0069ec971299bb8d0f95c627b7fed5ae0b41d1b97c27589746b7fcc35963a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, p. 18, Question 41 and the paragraph after Question 42 citing [26]. Definitions in §2, p. 5 and §4, pp. 15 and 18. The same question appears in v1–v3 as Question 42.",
+    "path": "README.md",
+    "prior_credit": "McCormack and Zelinsky posed the question and report an affirmative answer during revision, citing [26]. Audrey Wang and Joshua Zelinsky, Strongly Pseudoperfect Numbers, arXiv:2609.36068v3, Theorem 5 and its proof in §2, show that a strongly pseudoperfect representation containing (1,n) yields such a representation for every positive power of n. Applying this to the perfect number 6 and taking even exponents gives infinitely many distinct squares. The constructed representations contain the number itself, so removing it also gives the positive proper-divisor witness required by the original question.",
+    "revision": "a8ce8f2db89748ec51d12723c8bb5c5362d42728",
+    "sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d"
+  },
+  "source_digest": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d",
+  "sources": {
+    "README.md": {
+      "sha256": "cfb1cae39f009bae24290c0af562445e6bf3138d8ea6cca824cf9edf1579770d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Strong pseudoperfection in McCormack and Zelinsky, Sections 2 and 4. -/\ndef q41StronglyPseudoperfect (n : ℕ) : Prop :=\n  0 < n ∧\n    (∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ ∑ d ∈ S₀, d = n) ∧\n    ∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧\n      ∑ d ∈ S₁, d = 2 * n\n\n/-- Question 41 of arXiv:2312.11661v4. -/\ndef wishpool_target_prop : Prop :=\n  {n : ℕ | IsSquare n ∧ q41StronglyPseudoperfect n}.Infinite\n",
+    "state": "preparing",
+    "target_digest": "85f0069ec971299bb8d0f95c627b7fed5ae0b41d1b97c27589746b7fcc35963a"
+  },
+  "target_id": "proposition"
+}
